@@ -59,7 +59,7 @@ const cart = {
 
     this.checkoutBtn.addEventListener('click', () => this.openOrderModal());
     this.formBtn.addEventListener('click', (e) => this.submitOrder(e));
-    this.closeModal();
+    
 
     this.update();
   },

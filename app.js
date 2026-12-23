@@ -31,7 +31,7 @@ const config = (() => {
 })();
 
 // ========================================
-// Modal Management
+// Cart Drawer
 // ========================================
 
 const cart = {
@@ -53,35 +53,38 @@ const cart = {
     this.checkoutBtn = document.getElementById('checkout-btn');
     this.formBtn = document.getElementById('submit-order');
 
-    this.toggle.addEventListener('click', () => this.open());
-    this.close.addEventListener('click', () => this.close());
-    this.drawer.querySelector('.cart-backdrop').addEventListener('click', () => this.close());
+    this.toggle?.addEventListener('click', () => this.open());
+    this.close?.addEventListener('click', () => this.close());
+    this.drawer?.querySelector('.cart-backdrop')?.addEventListener('click', () => this.close());
 
-    this.checkoutBtn.addEventListener('click', () => this.openOrderModal());
-    this.formBtn.addEventListener('click', (e) => this.submitOrder(e));
-    
+    this.checkoutBtn?.addEventListener('click', () => {
+      this.close();
+      orderModal.open(this.items);
+    });
+    this.formBtn?.addEventListener('click', (e) => orderModal.handleSubmit(e));
 
     this.update();
   },
 
   open() {
-    this.drawer.classList.add('open');
-    this.drawer.setAttribute('aria-hidden', 'false');
+    this.drawer?.classList.add('open');
+    this.drawer?.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   },
 
   close() {
-    this.drawer.classList.remove('open');
-    this.drawer.setAttribute('aria-hidden', 'true');
+    this.drawer?.classList.remove('open');
+    this.drawer?.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   },
 
-  addItem(sku, name, price, variant, qty = 1) {
+  addItem(sku, name, price, variant, qty = 1, image = '') {
     const existing = this.items.find(i => i.sku === sku && i.variant === variant);
     if (existing) {
       existing.qty += qty;
+      if (image && !existing.image) existing.image = image;
     } else {
-      this.items.push({ sku, name, price, variant, qty });
+      this.items.push({ sku, name, price, variant, qty, image });
     }
     this.update();
   },
@@ -95,22 +98,22 @@ const cart = {
     const totalQty = this.items.reduce((sum, i) => sum + i.qty, 0);
     const totalPrice = this.items.reduce((sum, i) => sum + (i.price * i.qty), 0);
 
-    this.countEl.textContent = totalQty;
-    this.subtotalEl.textContent = formatCurrency(totalPrice);
-    this.checkoutBtn.disabled = totalQty === 0;
+    if (this.countEl) this.countEl.textContent = totalQty;
+    if (this.subtotalEl) this.subtotalEl.textContent = formatCurrency(totalPrice);
+    if (this.checkoutBtn) this.checkoutBtn.disabled = totalQty === 0;
 
     if (this.items.length) {
       this.renderItems();
-    } else {
+    } else if (this.body) {
       this.body.innerHTML = '<p class="cart-empty">Your cart is empty.</p>';
     }
   },
 
   renderItems() {
+    const fallbackImg = 'assets/0c8a0316-defd-4399-87b2-c488a745ade4_2.jpg';
     this.body.innerHTML = this.items.map(item => `
       <div class="cart-item" data-sku="${item.sku}" data-variant="${item.variant}">
-        <img src="${item.image || 'assets/0c8a0316-defd-4399-87b2-c488a745ade4_2.jpg'}" alt="${item.name}" class="cart-item-image" loading="lazy" onerror="this.src='assets/0c8a0316-defd-4399-87b2-c488a745ade4_2.jpg'">
-
+        <img src="${item.image || fallbackImg}" alt="${item.name}" class="cart-item-image" loading="lazy" onerror="this.src='${fallbackImg}'">
         <div class="cart-item-info">
           <div class="cart-item-name">${item.name}</div>
           <div class="cart-item-variant">${item.variant}</div>
@@ -145,24 +148,25 @@ const orderModal = {
     this.summaryEl = document.getElementById('order-summary');
     this.statusEl = document.getElementById('form-status');
 
-    this.form.addEventListener('submit', (e) => this.handleSubmit(e));
-    this.form.querySelector('button[value="cancel"]').addEventListener('click', () => this.close());
+    this.form?.addEventListener('submit', (e) => this.handleSubmit(e));
+    this.form?.querySelector('button[value="cancel"]')?.addEventListener('click', () => this.close());
 
     this.closeModalEvents();
   },
 
   open(items = []) {
     this.renderSummary(items);
-    this.statusEl.textContent = '';
-    this.form.reset();
-    this.modal.showModal();
+    if (this.statusEl) this.statusEl.textContent = '';
+    this.form?.reset();
+    this.modal?.showModal();
   },
 
   close() {
-    this.modal.close();
+    this.modal?.close();
   },
 
   renderSummary(items) {
+    if (!this.summaryEl) return;
     if (!items.length) {
       this.summaryEl.innerHTML = '<p>No items in cart</p>';
       return;
@@ -187,14 +191,14 @@ const orderModal = {
 
   closeModalEvents() {
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && this.modal.open) this.close();
+      if (e.key === 'Escape' && this.modal?.open) this.close();
     });
   },
 
   async handleSubmit(e) {
     e.preventDefault();
-    const username = document.getElementById('discord-username').value.trim();
-    const notes = document.getElementById('order-notes').value.trim();
+    const username = document.getElementById('discord-username')?.value.trim() || '';
+    const notes = document.getElementById('order-notes')?.value.trim() || '';
     const items = cart.items;
 
     if (!username) return this.showError('Discord username required');
@@ -202,7 +206,6 @@ const orderModal = {
     try {
       this.showStatus('Sending...', 'info');
 
-      // If no webhook or endpoint, use clipboard fallback
       if (!config.orderEndpoint && !config.discordWebhookUrl) {
         const copied = await this.copyToClipboardAndShowToast(username, notes, items);
         if (!copied) return;
@@ -237,29 +240,16 @@ const orderModal = {
       embed.description += `\n\n**Notes (long):** ${notes.substring(0, 1000)}...`;
     }
 
-    // If orderEndpoint is configured, use it as a proxy
-    if (config.orderEndpoint) {
-      const response = await fetch(config.orderEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ embeds: [embed] })
-      });
-      if (!response.ok) throw new Error('Order endpoint failed');
-      return response;
-    }
+    const endpoint = config.orderEndpoint || config.discordWebhookUrl;
+    if (!endpoint) throw new Error('No webhook or endpoint configured');
 
-    // Otherwise, try direct webhook URL
-    if (!config.discordWebhookUrl) {
-      throw new Error('No webhook or endpoint configured');
-    }
-
-    const response = await fetch(config.discordWebhookUrl, {
+    const response = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ embeds: [embed] })
     });
 
-    if (!response.ok) throw new Error('Webhook failed');
+    if (!response.ok) throw new Error('Order request failed');
     return response;
   },
 
@@ -279,8 +269,7 @@ ${itemsList}
 
     try {
       await navigator.clipboard.writeText(orderText);
-      this.showStatus('Order details copied! Paste in Discord to send.', 'success');
-      this.showStatus('Go to our Discord server and paste in #orders', 'info');
+      this.showStatus('Order details copied! Paste in #orders on Discord.', 'success');
       setTimeout(() => this.close(), 3000);
       return true;
     } catch (err) {
@@ -291,6 +280,7 @@ ${itemsList}
   },
 
   showStatus(message, type = 'info') {
+    if (!this.statusEl) return;
     this.statusEl.textContent = message;
     this.statusEl.className = `form-status ${type}`;
   },
@@ -344,39 +334,10 @@ const products = [
   }
 ];
 
-    name: 'VOID Orbit Hoodie (White, S-XL)',
-    description: 'Premium white hoodie with Orbit embroidery. Soft fleece, relaxed fit.',
-    basePrice: 58,
-    variants: {
-      size: ['S', 'M', 'L', 'XL'],
-      color: ['White']
-    }
-  },
-  {
-    id: 'ad65f059-be8f-4bcd-b54f-9f032271068a_2',
-    name: 'VOID Embroidered Cap (Black, One Size)',
-    description: 'Black cotton cap with VOID embroidered logo. Adjustable strap.',
-    basePrice: 32,
-    variants: {
-      size: ['One Size'],
-      color: ['Black']
-    }
-  },
-  {
-    id: '64601901-aa00-45fd-810f-9f33fae891f9_2',
-    name: 'VOID Chrome Buckle Belt (Black/Silver, S-L)',
-    description: 'Black leather belt with silver chrome buckle. Adjustable fit.',
-    basePrice: 42,
-    variants: {
-      size: ['S', 'M', 'L'],
-      color: ['Black/Silver']
-    }
-  }
-];
-
 const ProductGallery = {
   init() {
     const container = document.getElementById('product-grid');
+    if (!container) return;
     container.innerHTML = products.map(p => this.render(p)).join('');
     this.bindEvents();
   },
@@ -390,10 +351,12 @@ const ProductGallery = {
       `<option value="${s}">${s}</option>`
     ).join('');
 
+    const imgSrc = product.image || `assets/${product.id}.jpg`;
+
     return `
       <div class="product-card" data-sku="${product.id}">
         <div class="product-image">
-          <img src="assets/${product.id}.jpg" alt="${product.name}" loading="lazy">
+          <img src="${imgSrc}" alt="${product.name}" loading="lazy">
         </div>
         <div class="product-info">
           <h3 class="product-name">${product.name}</h3>
@@ -418,11 +381,11 @@ const ProductGallery = {
 
   bindEvents() {
     document.querySelectorAll('.add-to-cart').forEach(btn => {
-      btn.addEventListener('click', (e) => {
+      btn.addEventListener('click', () => {
         const sku = btn.dataset.sku;
         const sizeSelect = document.getElementById(`size-${sku}`);
         const colorSelect = document.getElementById(`color-${sku}`);
-        const size = sizeSelect.value;
+        const size = sizeSelect?.value || '';
         const color = colorSelect ? colorSelect.value : '';
 
         if (!size || !color) {
@@ -431,8 +394,10 @@ const ProductGallery = {
         }
 
         const product = products.find(p => p.id === sku);
+        if (!product) return;
+
         const variant = `${color} / ${size}`;
-        cart.addItem(sku, product.name, product.basePrice, variant);
+        cart.addItem(sku, product.name, product.basePrice, variant, 1, product.image);
         btn.textContent = 'Added ✓';
         btn.disabled = true;
 

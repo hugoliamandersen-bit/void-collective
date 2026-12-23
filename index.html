@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOID — Streetwear</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syndic+Opus:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <script>
+  window.VOID_CONFIG = {
+    orderEndpoint: "",
+    discordInvite: "https://discord.gg/zHfTr8BDc",
+    tiktokUrl: "https://www.tiktok.com/@void_collectivestore",
+    brandName: "VOID",
+    currency: "USD"
+  };
+  </script>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="VOID Home">
+        <span class="logo-mark"></span>
+        <span class="logo-text">VOID</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#shop" class="nav-link">Shop</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+      <div class="social-links">
+        <a href="https://www.tiktok.com/@void_collectivestore" target="_blank" rel="noopener" class="social-link tiktok" aria-label="TikTok">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.75 2c4.2 0 7.5 3.3 7.5 7.5v4.5a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-1.5H5a1.5 1.5 0 0 1-1.5-1.5V6c0-4.2 3.3-7.5 7.5-7.5zm0 1.5C6.2 3.5 3.5 6.2 3.5 9.5v5a1.5 1.5 0 0 0 1.5 1.5h4v-1.5h3.5a1 1 0 0 1 1-1v-4.5A1 1 0 0 1 13.5 3.5h-3.75z"/></svg>
+        </a>
+        <a href="https://discord.gg/zHfTr8BDc" target="_blank" rel="noopener" class="social-link discord" aria-label="Discord">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 10.5c0 .83-.67 1.5-1.5 1.5h-11c-.83 0-1.5-.67-1.5-1.5v-1c0-.83.67-1.5 1.5-1.5h2c.28 0 .5.22.5.5v1.5c0 .28-.22.5-.5.5H6.5v-3h2c.83 0 1.5-.67 1.5-1.5v-1.5c0-.28-.22-.5-.5-.5H9c-.83 0-1.5.67-1.5 1.5v1.5c0 .28.22.5.5.5h.5v1.5c0 .28-.22.5-.5.5H6c-.83 0-1.5.67-1.5 1.5v.5c0 .83.67 1.5 1.5 1.5h11c.83 0 1.5-.67 1.5-1.5v-1.5c0-.28-.22-.5-.5-.5h-.5v-1.5c0-.28.22-.5.5-.5h1.5z"/></svg>
+        </a>
+      </div>
+      <button class="cart-toggle" aria-label="Open cart" aria-expanded="false" aria-controls="cart-drawer">
+        <svg class="cart-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1 4 4v4"></path>
+        </svg>
+        <span class="cart-count" aria-live="polite">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 id="hero-title" class="hero-title">VOID <span class="accent">COLLECTIVE</span></h1>
+        <p class="hero-sub">Limited drops. Heavy cotton. No restocks.</p>
+        <a href="#shop" class="btn btn-primary">Shop Drop</a>
+      </div>
+    </section>
+
+    <section id="shop" class="shop" aria-labelledby="shop-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="shop-title" class="section-title">Current Drop</h2>
+          <p class="section-sub">Each piece printed on demand. Ships 5-7 business days.</p>
+        </header>
+        <div class="product-grid" id="product-grid" role="list">
+          <!-- Products injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 id="about-title" class="section-title">VOID</h2>
+        <div class="about-grid">
+          <p>Designed in the dark. Printed on 260gsm heavyweight cotton. Oversized fit. Screen printed inks that crack in, not out.</p>
+          <p>No inventory. No waste. Every order printed when you buy it.</p>
+          <p class="muted">Drop 001 — 50 units per design. Numbered hangtags.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title" class="section-title">Contact</h2>
+        <p class="section-sub">Questions? Join the community.</p>
+        <div class="social-links">
+          <a href="https://www.tiktok.com/@void_collectivestore" target="_blank" rel="noopener" class="btn btn-outline">TikTok</a>
+          <a href="https://discord.gg/zHfTr8BDc" target="_blank" rel="noopener" class="btn btn-outline">Discord</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="copyright">© 2025 VOID. All rights reserved.</p>
+      <p class="muted">Built on GitHub Pages · Fulfilled by Gelato</p>
+      <div class="footer-social">
+        <a href="https://www.tiktok.com/@void_collectivestore" target="_blank" rel="noopener" class="footer-link" aria-label="TikTok">TikTok</a>
+        <a href="https://discord.gg/zHfTr8BDc" target="_blank" rel="noopener" class="footer-link" aria-label="Discord">Discord</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-backdrop" aria-hidden="true"></div>
+    <div class="cart-panel">
+      <header class="cart-header">
+        <h2>Cart (<span id="cart-item-count">0</span>)</h2>
+        <button class="cart-close" aria-label="Close cart">&times;</button>
+      </header>
+      <div class="cart-body" id="cart-body">
+        <p class="cart-empty">Your cart is empty.</p>
+      </div>
+      <footer class="cart-footer">
+        <div class="cart-subtotal">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <button class="btn btn-primary btn-full" id="checkout-btn" disabled>Request Order via Discord</button>
+      </footer>
+    </div>
+  </aside>
+
+  <!-- Order Modal -->
+  <dialog class="order-modal" id="order-modal" role="dialog" aria-labelledby="order-modal-title" aria-modal="true">
+    <form class="order-form" id="order-form" method="dialog">
+      <header class="modal-header">
+        <h3 id="order-modal-title">Request Order via Discord</h3>
+        <button class="modal-close" value="cancel" aria-label="Close">&times;</button>
+      </header>
+      <div class="modal-body">
+        <div class="order-summary" id="order-summary"></div>
+        <div class="form-group">
+          <label for="discord-username">Discord Username <span class="required" aria-hidden="true">*</span></label>
+          <input type="text" id="discord-username" name="discordUsername" placeholder="user#1234 or @user" required autocomplete="username" aria-describedby="discord-help">
+          <span id="discord-help" class="form-help">We'll DM you for shipping/payment details</span>
+        </div>
+        <div class="form-group">
+          <label for="order-notes">Notes (optional)</label>
+          <textarea id="order-notes" name="notes" rows="3" placeholder="Size confirmations, special requests..."></textarea>
+        </div>
+        <div class="form-status" id="form-status" aria-live="polite"></div>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-secondary" value="cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="submit-order">Send to Discord</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

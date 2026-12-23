@@ -1,0 +1,27 @@
+name = "void-storefront-webhook-proxy"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+# Environment variables (add your Discord webhook URL as a secret)
+# Run: wrangler secret put DISCORD_WEBHOOK_URL
+
+[vars]
+# WEBHOOK_URL can be set here for local development
+# For production, use secrets: wrangler secret put DISCORD_WEBHOOK_URL
+
+[[kv_namespaces]]
+binding = "KV_STORE"
+id = ""
+
+# Build configuration
+[build]
+command = ""
+
+# Routes (configure after deploying)
+# [routes]
+# pattern = "your-worker.your-account.workers.dev"
+# zone_id = ""
+
+# Production settings
+[env.production]
+branch = "main"

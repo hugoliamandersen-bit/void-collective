@@ -109,7 +109,8 @@ const cart = {
   renderItems() {
     this.body.innerHTML = this.items.map(item => `
       <div class="cart-item" data-sku="${item.sku}" data-variant="${item.variant}">
-        <img src="assets/${item.sku}-${item.variant}.jpg" alt="${item.name}" class="cart-item-image" loading="lazy" onerror="this.src='assets/placeholder.png'">
+        <img src="${item.image || 'assets/0c8a0316-defd-4399-87b2-c488a745ade4_2.jpg'}" alt="${item.name}" class="cart-item-image" loading="lazy" onerror="this.src='assets/0c8a0316-defd-4399-87b2-c488a745ade4_2.jpg'">
+
         <div class="cart-item-info">
           <div class="cart-item-name">${item.name}</div>
           <div class="cart-item-variant">${item.variant}</div>

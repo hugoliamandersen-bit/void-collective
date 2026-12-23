@@ -313,6 +313,39 @@ const products = [
     id: '0c8a0316-defd-4399-87b2-c488a745ade4_2',
     name: 'VOID Orbit Hoodie (White, S-XL)',
     description: 'Premium white hoodie with Orbit embroidery. Soft fleece, relaxed fit.',
+    image: 'assets/0c8a0316-defd-4399-87b2-c488a745ade4_2.jpg',
+    basePrice: 58,
+    variants: {
+      size: ['S', 'M', 'L', 'XL'],
+      color: ['White']
+    }
+  },
+  {
+    id: 'ad65f059-be8f-4bcd-b54f-9f032271068a_2',
+    name: 'VOID Embroidered Cap (Black, One Size)',
+    description: 'Black cotton cap with VOID embroidered logo. Adjustable strap.',
+    image: 'assets/ad65f059-be8f-4bcd-b54f-9f032271068a_2.jpg',
+    basePrice: 32,
+    variants: {
+      size: ['One Size'],
+      color: ['Black']
+    }
+  },
+  {
+    id: '64601901-aa00-45fd-810f-9f33fae891f9_2',
+    name: 'VOID Chrome Buckle Belt (Black/Silver, S-L)',
+    description: 'Heavyweight strap with brushed chrome hardware.',
+    image: 'assets/64601901-aa00-45fd-810f-9f33fae891f9_2.jpg',
+    basePrice: 42,
+    variants: {
+      size: ['S', 'M', 'L'],
+      color: ['Black/Silver']
+    }
+  }
+];
+
+    name: 'VOID Orbit Hoodie (White, S-XL)',
+    description: 'Premium white hoodie with Orbit embroidery. Soft fleece, relaxed fit.',
     basePrice: 58,
     variants: {
       size: ['S', 'M', 'L', 'XL'],

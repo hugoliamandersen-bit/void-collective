@@ -110,7 +110,7 @@ const cart = {
   },
 
   renderItems() {
-    const fallbackImg = 'assets/0c8a0316-defd-4399-87b2-c488a745ade4_2.jpg';
+    const fallbackImg = 'assets/0c8a0316-defd-4399-87b2-c488a745ade4.png';
     this.body.innerHTML = this.items.map(item => `
       <div class="cart-item" data-sku="${item.sku}" data-variant="${item.variant}">
         <img src="${item.image || fallbackImg}" alt="${item.name}" class="cart-item-image" loading="lazy" onerror="this.src='${fallbackImg}'">
@@ -303,7 +303,7 @@ const products = [
     id: '0c8a0316-defd-4399-87b2-c488a745ade4_2',
     name: 'VOID Orbit Hoodie (White, S-XL)',
     description: 'Premium white hoodie with Orbit embroidery. Soft fleece, relaxed fit.',
-    image: 'assets/0c8a0316-defd-4399-87b2-c488a745ade4_2.jpg',
+    image: 'assets/0c8a0316-defd-4399-87b2-c488a745ade4.png',
     basePrice: 58,
     variants: {
       size: ['S', 'M', 'L', 'XL'],
@@ -314,7 +314,7 @@ const products = [
     id: 'ad65f059-be8f-4bcd-b54f-9f032271068a_2',
     name: 'VOID Embroidered Cap (Black, One Size)',
     description: 'Black cotton cap with VOID embroidered logo. Adjustable strap.',
-    image: 'assets/ad65f059-be8f-4bcd-b54f-9f032271068a_2.jpg',
+    image: 'assets/ad65f059-be8f-4bcd-b54f-9f032271068a.png',
     basePrice: 32,
     variants: {
       size: ['One Size'],
@@ -325,7 +325,7 @@ const products = [
     id: '64601901-aa00-45fd-810f-9f33fae891f9_2',
     name: 'VOID Chrome Buckle Belt (Black/Silver, S-L)',
     description: 'Heavyweight strap with brushed chrome hardware.',
-    image: 'assets/64601901-aa00-45fd-810f-9f33fae891f9_2.jpg',
+    image: 'assets/64601901-aa00-45fd-810f-9f33fae891f9.png',
     basePrice: 42,
     variants: {
       size: ['S', 'M', 'L'],
@@ -351,7 +351,7 @@ const ProductGallery = {
       `<option value="${s}">${s}</option>`
     ).join('');
 
-    const imgSrc = product.image || `assets/${product.id}.jpg`;
+    const imgSrc = product.image || `assets/${product.id.replace('_2', '')}.png`;
 
     return `
       <div class="product-card" data-sku="${product.id}">
